@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-import httpx
+import httpx2
 from fastmcp import FastMCP
 from fastmcp.server.auth.providers.jwt import StaticTokenVerifier
 from starlette.requests import Request
@@ -19,7 +19,7 @@ auth = StaticTokenVerifier(
 )
 
 
-aree_api_client = httpx.AsyncClient(
+aree_api_client = httpx2.AsyncClient(
     base_url=config.AREE_API_URL,
     auth=(config.AREE_API_USERNAME, config.AREE_API_PASSWORD),
 )

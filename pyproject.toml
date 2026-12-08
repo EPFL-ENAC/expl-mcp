@@ -17,6 +17,9 @@ dependencies = [
 [tool.setuptools]
 packages = ["expl_mcp"]
 
+[tool.ty]
+environment = { python = ".venv" }
+
 [tool.codespell]
 skip = 'uv.lock'
 
