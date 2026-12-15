@@ -1,13 +1,6 @@
-FROM python:3.13.14-bookworm
-ENV UV_VERSION=0.11.29
+FROM python:3.13.18-alpine3.23
 
-# System dependencies
-RUN apt update \
-	&& apt install -y \
-	libglew-dev \
-	&& rm -rf /var/lib/apt/lists/*
-
-RUN pip install "uv==$UV_VERSION"
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
 
 WORKDIR /app
 
@@ -15,6 +8,9 @@ COPY uv.lock pyproject.toml /app/
 COPY start.sh /app/
 COPY expl_mcp /app/expl_mcp
 
-RUN uv pip install --system --no-cache-dir -e /app
+RUN apk upgrade --no-cache \
+	# pip is not needed at runtime and vendors outdated packages that Trivy flags
+	&& rm -rf /usr/local/lib/python3.13/site-packages/pip* /usr/local/bin/pip* \
+	&& uv pip install --system --no-cache-dir -e /app
 
 ENTRYPOINT ["sh", "start.sh"]
